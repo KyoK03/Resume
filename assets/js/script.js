@@ -2,6 +2,7 @@ const lightTheme = document.getElementById("light-theme");
 const darkTheme = document.getElementById("dark-theme");
 const themeToggle = document.getElementById("theme-toggle");
 const languageToggle = document.getElementById("language-toggle");
+const header = document.querySelector("header");
 const navigation = document.querySelector("nav");
 const nameHeading = document.querySelector("h1");
 const brand = document.querySelector(".brand");
@@ -126,6 +127,12 @@ languageToggle.addEventListener("change", () => {
 updateTheme();
 updateLanguage();
 document.querySelector(".page-controls").hidden = false;
+
+// Высота шапки меняется при переносе ссылок и появлении гирлянды.
+const headerObserver = new ResizeObserver(() => {
+  document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+});
+headerObserver.observe(header);
 
 const snow = document.querySelector(".snow");
 const treeTiers = document.querySelectorAll(".tree-tier");
