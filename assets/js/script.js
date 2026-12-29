@@ -4,6 +4,14 @@ const themeToggle = document.getElementById("theme-toggle");
 const languageToggle = document.getElementById("language-toggle");
 const navigation = document.querySelector("nav");
 const nameHeading = document.querySelector("h1");
+const profile = document.querySelector(".profile");
+const photo = new Image();
+photo.alt = nameHeading.textContent;
+
+if (profile.dataset.photo) {
+  photo.addEventListener("load", () => profile.prepend(photo), { once: true });
+  photo.src = profile.dataset.photo;
+}
 
 const translations = Array.from(document.querySelectorAll("[data-en]"), (element) => ({
   element,
@@ -43,6 +51,7 @@ function updateLanguage() {
     translation.element.textContent = translation[language];
   }
   document.title = `${nameHeading.textContent} | Backend Developer`;
+  photo.alt = nameHeading.textContent;
   navigation.setAttribute("aria-label", language === "en" ? "Navigation" : "Навигация");
   themeToggle.setAttribute("aria-label", language === "en" ? "Dark theme" : "Тёмная тема");
   languageToggle.setAttribute("aria-label", language === "en" ? "English language" : "Английский язык");

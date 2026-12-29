@@ -203,31 +203,6 @@ section > h2 {
   border-radius: var(--radius);
 }
 
-#about_me h2 {
-  margin-bottom: 1rem;
-}
-
-#about_me article {
-  max-width: 72ch;
-}
-
-#about_me p + p {
-  margin-top: 0.875rem;
-}
-
-#about_me p:first-child {
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-#about_me p:last-child {
-  padding-top: 0.875rem;
-  border-top: 1px solid var(--border);
-  color: var(--accent);
-  font-weight: 500;
-}
-
 .skill-groups,
 .education-groups,
 .contacts-groups {

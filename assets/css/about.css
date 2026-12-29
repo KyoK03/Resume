@@ -1,0 +1,90 @@
+#about_me {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.25rem 2rem;
+}
+
+#about_me h2 {
+  flex-basis: 100%;
+  margin-bottom: 0;
+}
+
+#about_me article {
+  flex: 2 1 23rem;
+  max-width: none;
+}
+
+#about_me p + p {
+  margin-top: 0.875rem;
+}
+
+#about_me p:first-child {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+#about_me p:last-child {
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.profile {
+  flex: 1 1 16rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.profile img {
+  display: block;
+  width: 100%;
+  max-height: 20rem;
+  object-fit: contain;
+  border-radius: var(--radius);
+}
+
+.personal-details {
+  padding: 1.125rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.personal-details h3 {
+  color: var(--heading);
+}
+
+.personal-details dl {
+  margin: 0.875rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.personal-details dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding-block: 0.625rem;
+  border-top: 1px solid var(--border);
+}
+
+.personal-details dl div:last-child {
+  padding-bottom: 0;
+}
+
+.personal-details dt {
+  color: var(--secondary);
+}
+
+.personal-details dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.personal-details .languages {
+  display: grid;
+  text-align: right;
+}
