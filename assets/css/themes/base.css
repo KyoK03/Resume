@@ -1,0 +1,422 @@
+/* Общая разметка для тем резюме. Цвета и фон задаются в файле темы. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: var(--scheme);
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.6 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-content,
+main,
+footer {
+  width: min(68rem, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.header-content {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.75rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.page-controls:not([hidden]) {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.switch {
+  position: relative;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.switch-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  place-items: center;
+  width: 5.25rem;
+  height: 2.5rem;
+  padding: 0.1875rem;
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  background: var(--chip);
+  color: var(--secondary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.switch-track::before {
+  content: "";
+  position: absolute;
+  inset: 0.1875rem;
+  width: calc(50% - 0.1875rem);
+  border-radius: 2rem;
+  background: var(--accent);
+}
+
+.switch input:checked + .switch-track::before {
+  transform: translateX(100%);
+}
+
+.switch-track span {
+  position: relative;
+}
+
+.switch input:not(:checked) + .switch-track span:first-child,
+.switch input:checked + .switch-track span:last-child {
+  color: var(--surface);
+}
+
+.sun,
+.moon {
+  font-family: "Segoe UI Symbol", sans-serif;
+  font-size: 1.375rem;
+}
+
+.switch:hover .switch-track {
+  border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .switch-track::before {
+    transition: transform 160ms ease;
+  }
+}
+
+@media (max-width: 53.99rem) {
+  .header-content {
+    grid-template-columns: 1fr;
+  }
+
+  .page-controls {
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.25em;
+}
+
+nav a,
+.contact a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+nav a:focus-visible,
+.contact a:focus-visible::after,
+.switch input:focus-visible + .switch-track {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: 2rem 3rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 5vw, 3.25rem);
+  letter-spacing: -0.035em;
+}
+
+main > .role {
+  margin-top: -1.5rem;
+  color: var(--accent);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 600;
+}
+
+/* В текущей разметке должность продублирована сразу после .role. */
+.role + h2 {
+  display: none;
+}
+
+section > h2 {
+  margin-bottom: 1rem;
+  font-size: 1.35rem;
+  color: var(--heading);
+}
+
+#about_me {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--banner) var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+#about_me h2 {
+  margin-bottom: 1rem;
+}
+
+#about_me article {
+  max-width: 72ch;
+}
+
+#about_me p + p {
+  margin-top: 0.875rem;
+}
+
+#about_me p:first-child {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+#about_me p:last-child {
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.skill-groups,
+.education-groups,
+.contacts-groups {
+  display: grid;
+  gap: 1rem;
+  max-width: none;
+  margin: 0;
+}
+
+.skill-group,
+.education-group,
+.contact,
+#projects article {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+h3 {
+  font-size: 1.0625rem;
+}
+
+#skills > h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.025em;
+}
+
+.skill-groups {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+@media (max-width: 40rem) {
+  .skill-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.skill-group {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 0;
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+.skill-group h3 {
+  padding: 1.125rem 1.25rem 0.875rem;
+  font-size: 1rem;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.875rem 1.25rem 1.125rem;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.skill-list li {
+  padding: 0.25rem 0.75rem;
+  background: var(--chip);
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  color: var(--secondary);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.education-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.contacts-groups {
+  gap: 0.875rem;
+}
+
+@media (min-width: 52rem) {
+  .contacts-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.contact {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  align-content: center;
+  padding: 0.875rem 1rem;
+  text-align: left;
+}
+
+.contact h3 {
+  font-size: 1rem;
+}
+
+.contact img {
+  grid-row: span 2;
+  align-self: center;
+}
+
+.contact a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.education-group img {
+  flex-shrink: 0;
+}
+
+.education-group p,
+#projects p {
+  margin-top: 0.5rem;
+  color: var(--secondary);
+}
+
+.contact p {
+  color: var(--secondary);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.education-group p:last-child {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#projects p + h3 {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+footer {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--secondary);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+@media print {
+  html:root {
+    --scheme: light;
+    --background: white;
+    --surface: white;
+    --text: black;
+    --secondary: #333;
+    --heading: black;
+    --accent: black;
+    --chip: white;
+    --border: #aaa;
+    --banner: none;
+    --shadow: none;
+  }
+
+  header {
+    display: none;
+  }
+
+  main {
+    display: block;
+    padding: 0;
+  }
+
+  main > .role {
+    margin: 0;
+  }
+
+  section {
+    margin-block: 1rem;
+  }
+
+  .skill-group,
+  .education-group,
+  .contact,
+  article {
+    break-inside: avoid;
+  }
+}

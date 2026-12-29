@@ -1,0 +1,24 @@
+@import url("./base.css");
+
+:root {
+  --scheme: light;
+  --background: #fff8fb;
+  --surface: #ffffff;
+  --text: #403449;
+  --secondary: #62536c;
+  --heading: #a43872;
+  --accent: #554192;
+  --border: #ead7e5;
+  --chip: #f8eaf3;
+  --radius: 1.5rem;
+  --shadow: 0 6px 20px #9a58940f;
+  --banner: linear-gradient(120deg, #fff4f8 20%, #fbd3e0 60%, #cee2ff);
+}
+
+h1 {
+  color: var(--heading);
+}
+
+.skill-list li {
+  border-radius: 2rem;
+}

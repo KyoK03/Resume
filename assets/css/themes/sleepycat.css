@@ -1,0 +1,31 @@
+@import url("./base.css");
+
+:root {
+  --scheme: light;
+  --background: #f5eee3;
+  --surface: #fffdf8;
+  --text: #3d322b;
+  --secondary: #67564a;
+  --heading: #865133;
+  --accent: #775236;
+  --border: #ded0bf;
+  --chip: #f4e9d8;
+  --radius: 1.5rem;
+  --shadow: 0 3px 0 #ded0bf;
+  --banner: radial-gradient(circle at 88% 55%, #f2c590 0 2rem, transparent 2.05rem), linear-gradient(105deg, #fffdf8 30%, #f4e1c4);
+}
+
+@media (max-width: 62rem) {
+  :root {
+    --banner: linear-gradient(105deg, #fffdf8 30%, #f4e1c4);
+  }
+}
+
+h1,
+section > h2 {
+  font-family: Georgia, serif;
+}
+
+.skill-list li {
+  border-radius: 2rem;
+}

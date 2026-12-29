@@ -1,0 +1,26 @@
+@import url("./base.css");
+
+:root {
+  --scheme: dark;
+  --background: #20232a;
+  --surface: #282c34;
+  --text: #e6e9ef;
+  --secondary: #b3bac7;
+  --heading: #c678dd;
+  --accent: #e5c07b;
+  --border: #444b58;
+  --chip: #353b45;
+  --radius: 0.375rem;
+  --shadow: none;
+  --banner: linear-gradient(90deg, #282c34 20%, transparent), repeating-linear-gradient(135deg, #353b45 0 2px, transparent 2px 12px);
+}
+
+section > h2,
+main > .role {
+  font-family: Consolas, monospace;
+}
+
+section > h2 {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.5rem;
+}

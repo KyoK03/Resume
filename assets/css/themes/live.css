@@ -1,0 +1,29 @@
+@import url("./base.css");
+
+:root {
+  --scheme: dark;
+  --background: #10192b;
+  --surface: #19263b;
+  --text: #f0f6ff;
+  --secondary: #c3d2e7;
+  --heading: #82e6df;
+  --accent: #aabaff;
+  --border: #354867;
+  --chip: #263752;
+  --radius: 1rem;
+  --shadow: 0 6px 22px #080f1c40;
+  --banner: linear-gradient(110deg, #19263b, #214753, #313d70, #19263b);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  #about_me {
+    background-size: 250% 100%;
+    animation: aurora 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes aurora {
+    to {
+      background-position: 100% 50%;
+    }
+  }
+}

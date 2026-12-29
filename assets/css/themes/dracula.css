@@ -1,0 +1,25 @@
+@import url("./base.css");
+
+:root {
+  --scheme: dark;
+  --background: #282a36;
+  --surface: #21222c;
+  --text: #f8f8f2;
+  --secondary: #c9cce0;
+  --heading: #bd93f9;
+  --accent: #ff79c6;
+  --border: #535675;
+  --chip: #343746;
+  --radius: 0.75rem;
+  --shadow: 0 4px 0 #191a21;
+  --banner: linear-gradient(115deg, #21222c 20%, #44475a 70%, #583b78);
+}
+
+section > h2 {
+  border-left: 0.25rem solid var(--heading);
+  padding-left: 0.75rem;
+}
+
+.education-group p:last-child {
+  color: #50fa7b;
+}

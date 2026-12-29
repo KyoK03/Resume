@@ -1,0 +1,123 @@
+const lightTheme = document.getElementById("light-theme");
+const darkTheme = document.getElementById("dark-theme");
+const themeToggle = document.getElementById("theme-toggle");
+const languageToggle = document.getElementById("language-toggle");
+const navigation = document.querySelector("nav");
+const nameHeading = document.querySelector("h1");
+
+const translations = Array.from(document.querySelectorAll("[data-en]"), (element) => ({
+  element,
+  ru: element.textContent.trim(),
+  en: element.dataset.en,
+}));
+
+function readPreference(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Переключатели работают и при отключённом хранилище браузера.
+  }
+}
+
+themeToggle.checked = readPreference("theme") === "dark";
+languageToggle.checked = readPreference("language") === "en";
+
+function updateTheme() {
+  const dark = themeToggle.checked;
+  lightTheme.media = dark ? "not all" : "all";
+  darkTheme.media = dark ? "all" : "not all";
+}
+
+function updateLanguage() {
+  const language = languageToggle.checked ? "en" : "ru";
+  document.documentElement.lang = language;
+  for (const translation of translations) {
+    translation.element.textContent = translation[language];
+  }
+  document.title = `${nameHeading.textContent} | Backend Developer`;
+  navigation.setAttribute("aria-label", language === "en" ? "Navigation" : "Навигация");
+  themeToggle.setAttribute("aria-label", language === "en" ? "Dark theme" : "Тёмная тема");
+  languageToggle.setAttribute("aria-label", language === "en" ? "English language" : "Английский язык");
+}
+
+themeToggle.addEventListener("change", () => {
+  updateTheme();
+  savePreference("theme", themeToggle.checked ? "dark" : "light");
+});
+
+languageToggle.addEventListener("change", () => {
+  updateLanguage();
+  savePreference("language", document.documentElement.lang);
+});
+
+updateTheme();
+updateLanguage();
+document.querySelector(".page-controls").hidden = false;
+
+const snow = document.querySelector(".snow");
+const treeTiers = document.querySelectorAll(".tree-tier");
+const year = document.getElementById("year");
+let midnightTimer;
+
+function decorateTree() {
+  treeTiers.forEach((tier, index) => {
+    const count = 9 - index * 2;
+    for (let i = 0; i < count; i++) {
+      const bulb = document.createElement("span");
+      const position = i / (count - 1);
+      bulb.style.left = `${18 + position * 64}%`;
+      // Лампочки повторяют нижнюю половину эллипса провода.
+      bulb.style.top = `${60 + 10 * Math.sqrt(1 - (2 * position - 1) ** 2)}%`;
+      bulb.style.animationDelay = `${-0.25 * (i + index)}s`;
+      tier.append(bulb);
+    }
+  });
+}
+
+function createSnow() {
+  const flakeCount = Math.min(64, Math.ceil(window.innerWidth / 24));
+  for (let i = 0; i < flakeCount; i++) {
+    const flake = document.createElement("span");
+    const duration = 12 + Math.random() * 14;
+    flake.style.left = `${Math.random() * 100}%`;
+    flake.style.setProperty("--size", `${2 + Math.random() * 3}px`);
+    flake.style.setProperty("--opacity", 0.4 + Math.random() * 0.45);
+    flake.style.setProperty("--duration", `${duration}s`);
+    flake.style.setProperty("--delay", `-${Math.random() * duration}s`);
+    flake.style.setProperty("--drift", `${Math.random() * 70 - 35}px`);
+    snow.append(flake);
+  }
+}
+
+function updateSeason() {
+  const now = new Date();
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
+  const newYear = (month === 12 && day >= 24) || (month === 1 && day <= 9);
+
+  year.textContent = now.getFullYear();
+  document.documentElement.classList.toggle("new-year", newYear);
+  if (newYear && !snow.childElementCount) {
+    createSnow();
+    decorateTree();
+  }
+
+  const midnight = new Date(now.getFullYear(), now.getMonth(), day + 1);
+  clearTimeout(midnightTimer);
+  midnightTimer = setTimeout(updateSeason, midnight - now);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    updateSeason();
+  }
+});
+updateSeason();

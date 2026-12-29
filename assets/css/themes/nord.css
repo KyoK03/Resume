@@ -1,0 +1,16 @@
+@import url("./base.css");
+
+:root {
+  --scheme: dark;
+  --background: #2e3440;
+  --surface: #3b4252;
+  --text: #eceff4;
+  --secondary: #d8dee9;
+  --heading: #88c0d0;
+  --accent: #8fbcbb;
+  --border: #4c566a;
+  --chip: #434c5e;
+  --radius: 0.5rem;
+  --shadow: none;
+  --banner: linear-gradient(135deg, transparent 70%, #4c566a 70%), linear-gradient(155deg, transparent 65%, #434c5e 65%);
+}
