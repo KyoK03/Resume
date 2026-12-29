@@ -15,11 +15,6 @@
   --banner: linear-gradient(90deg, #282c34 20%, transparent), repeating-linear-gradient(135deg, #353b45 0 2px, transparent 2px 12px);
 }
 
-section > h2,
-main > .role {
-  font-family: Consolas, monospace;
-}
-
 section > h2 {
   border-bottom: 2px solid var(--border);
   padding-bottom: 0.5rem;

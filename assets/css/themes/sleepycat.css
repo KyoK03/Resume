@@ -21,11 +21,6 @@
   }
 }
 
-h1,
-section > h2 {
-  font-family: Georgia, serif;
-}
-
 .skill-list li {
   border-radius: 2rem;
 }
