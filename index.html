@@ -9,7 +9,7 @@
     <link id="dark-theme" rel="stylesheet" href="assets/css/themes/nord.css" media="not all" />
     <link rel="stylesheet" href="assets/css/about.css" />
     <link rel="stylesheet" href="assets/css/new-year.css" />
-    <script src="assets/js/script.js" defer></script>
+    <script src="assets/js/script.js?v=2" defer></script>
   </head>
 
   <body>
@@ -80,12 +80,16 @@
             Буду рад обсудить предложения.
           </p>
         </article>
-        <aside
-          class="profile"
-          aria-labelledby="personal-details-title"
-          data-photo=""
-          data-video="assets/images/sticker.webm"
-        >
+        <aside class="profile" aria-labelledby="personal-details-title" data-photo="">
+          <video
+            src="assets/images/sticker.webm"
+            muted
+            loop
+            playsinline
+            controls
+            preload="auto"
+            aria-labelledby="name"
+          ></video>
           <div class="personal-details">
             <h3 id="personal-details-title" data-en="Personal details">Личные данные</h3>
             <dl>
