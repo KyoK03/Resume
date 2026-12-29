@@ -38,7 +38,8 @@
   gap: 1rem;
 }
 
-.profile img {
+.profile img,
+.profile video {
   display: block;
   width: 100%;
   max-height: 20rem;

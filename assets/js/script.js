@@ -7,12 +7,21 @@ const nameHeading = document.querySelector("h1");
 const brand = document.querySelector(".brand");
 const favicon = document.querySelector('link[rel="icon"]');
 const profile = document.querySelector(".profile");
-const photo = new Image();
-photo.alt = nameHeading.textContent;
+const { photo, video } = profile.dataset;
+const portrait = video ? document.createElement("video") : new Image();
 
-if (profile.dataset.photo) {
-  photo.addEventListener("load", () => profile.prepend(photo), { once: true });
-  photo.src = profile.dataset.photo;
+if (video) {
+  portrait.muted = true;
+  portrait.loop = true;
+  portrait.playsInline = true;
+  portrait.controls = true;
+  portrait.autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  portrait.addEventListener("loadedmetadata", () => profile.prepend(portrait), { once: true });
+  portrait.addEventListener("error", () => portrait.remove());
+  portrait.src = video;
+} else if (photo) {
+  portrait.addEventListener("load", () => profile.prepend(portrait), { once: true });
+  portrait.src = photo;
 }
 
 const translations = Array.from(document.querySelectorAll("[data-en]"), (element) => ({
@@ -71,7 +80,7 @@ function updateLanguage() {
     translation.element.textContent = translation[language];
   }
   document.title = `${nameHeading.textContent} | Backend Developer`;
-  photo.alt = nameHeading.textContent;
+  portrait.setAttribute(video ? "aria-label" : "alt", nameHeading.textContent);
   navigation.setAttribute("aria-label", language === "en" ? "Navigation" : "Навигация");
   themeToggle.setAttribute("aria-label", language === "en" ? "Dark theme" : "Тёмная тема");
   languageToggle.setAttribute("aria-label", language === "en" ? "English language" : "Английский язык");
