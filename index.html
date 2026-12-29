@@ -4,33 +4,272 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Максим Юденич | Backend Developer</title>
+    <link id="light-theme" rel="stylesheet" href="assets/css/themes/sleepycat.css" />
+    <link id="dark-theme" rel="stylesheet" href="assets/css/themes/nord.css" media="not all" />
+    <link rel="stylesheet" href="assets/css/new-year.css" />
+    <script src="assets/js/script.js" defer></script>
   </head>
 
   <body>
-    <h1>Максим Юденич</h1>
-    <h2>Backend Python / C++ Developer</h2>
+    <header>
+      <div class="garland" aria-hidden="true"></div>
+      <div class="header-content">
+        <nav aria-label="Навигация">
+          <a href="#about_me" data-en="About me">Обо мне</a>
+          <a href="#skills" data-en="Skills">Навыки</a>
+          <a href="#projects" data-en="Projects">Проекты</a>
+          <a href="#education" data-en="Education">Образование</a>
+          <a href="#contacts" data-en="Contacts">Контакты</a>
+        </nav>
+        <div class="page-controls" hidden>
+          <label class="switch">
+            <input id="theme-toggle" type="checkbox" role="switch" aria-label="Тёмная тема" />
+            <span class="switch-track" aria-hidden="true">
+              <span class="sun">☀︎</span>
+              <span class="moon">☾</span>
+            </span>
+          </label>
+          <label class="switch">
+            <input id="language-toggle" type="checkbox" role="switch" aria-label="Английский язык" />
+            <span class="switch-track" aria-hidden="true">
+              <span>Ru</span>
+              <span>En</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </header>
 
-    <section>
-      <h2>Обо мне</h2>
-      <p>Разработчик программного обеспечения.</p>
-    </section>
+    <main>
+      <h1 data-en="Maksim Yudenich">Максим Юденич</h1>
+      <p class="role" lang="en">Backend Python / C++ Developer</p>
+      <h2>Backend Python / C++ Developer</h2>
 
-    <section>
-      <h2>Технологический стек</h2>
-      <p>Python, C++, Qt, FastAPI, PostgreSQL, Git</p>
-    </section>
+      <section id="about_me">
+        <h2 data-en="About me">Обо мне</h2>
+        <article>
+          <p data-en="I have over four years of professional experience developing software in Python and C++.">
+            У меня более четырёх лет коммерческого опыта разработки на Python и C++.
+          </p>
+          <p
+            data-en="I build applications and maintain client–server systems that automate business processes. I handle the full development cycle, from analysing requirements and selecting a solution to testing, deployment and maintenance."
+          >
+            Разрабатываю приложения и поддерживаю клиент-серверные системы для автоматизации рабочих процессов.
+            Самостоятельно веду разработку от анализа требований и выбора решения до тестирования, внедрения и
+            сопровождения.
+          </p>
+          <p
+            data-en="I write tests, investigate and fix defects, and account for constraints in the target environment. I maintain technical documentation and a knowledge base. I’ve also helped colleagues get up to speed on projects and reviewed their code."
+          >
+            Пишу тесты, анализирую и устраняю дефекты, учитываю ограничения целевой среды. Поддерживаю документацию и
+            базу знаний. Помогал коллегам осваивать проекты и проводил ревью кода.
+          </p>
+          <p
+            data-en="I use AI tools, MCP and agent workflows to analyse tasks, compare approaches and automate routine work."
+          >
+            Использую ИИ-инструменты, MCP и агентные сценарии для анализа задач, сравнения подходов и автоматизации
+            рутинной работы.
+          </p>
+          <p
+            data-en="I’m looking for a backend or software development role focused on Python or a combination of Python and C++. I’d be happy to discuss opportunities."
+          >
+            Ищу позицию бэкенд-разработчика или разработчика ПО, где смогу работать с Python или сочетать его с C++.
+            Буду рад обсудить предложения.
+          </p>
+        </article>
+      </section>
 
-    <section>
-      <h2>Проекты</h2>
-      <p>Описание реализованных проектов.</p>
-    </section>
+      <section id="skills">
+        <h2 data-en="Key skills">Ключевые навыки</h2>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3 data-en="Languages, libraries and frameworks">Языки, библиотеки и фреймворки</h3>
+            <ul class="skill-list">
+              <li>Python</li>
+              <li>C</li>
+              <li>C++98</li>
+              <li>C++17</li>
+              <li>STL</li>
+              <li>RAII</li>
+              <li data-en="Pointers">Умные указатели</li>
+              <li data-en="Multithreading">Многопоточность</li>
+              <li>Qt 4</li>
+              <li>Qt 5</li>
+              <li>PySide</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 data-en="Web development and APIs">Веб-разработка и API</h3>
+            <ul class="skill-list">
+              <li>REST API</li>
+              <li>FastAPI</li>
+              <li>Pydantic</li>
+              <li>asyncio</li>
+              <li>Requests</li>
+              <li>Swagger</li>
+              <li>Postman</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 data-en="Databases and ORM">Базы данных и ORM</h3>
+            <ul class="skill-list">
+              <li>SQL</li>
+              <li>PostgreSQL</li>
+              <li>SQLite</li>
+              <li>Redis</li>
+              <li>SQLAlchemy</li>
+              <li>Alembic</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 data-en="Testing">Тестирование</h3>
+            <ul class="skill-list">
+              <li data-en="Unit tests">Модульные тесты</li>
+              <li data-en="Integration tests">Интеграционные тесты</li>
+              <li>TDD</li>
+              <li>pytest</li>
+              <li>QTest</li>
+              <li>Selenium</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 data-en="Build tools and dependency management">Сборка и управление зависимостями</h3>
+            <ul class="skill-list">
+              <li>Poetry</li>
+              <li>CMake</li>
+              <li>qmake</li>
+              <li>Ninja</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 data-en="Operating systems and infrastructure">Операционные системы и инфраструктура</h3>
+            <ul class="skill-list">
+              <li>Linux</li>
+              <li>Windows</li>
+              <li>Docker</li>
+              <li>Docker Compose</li>
+              <li>CI/CD</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 data-en="Development practices and tools">Практики и инструменты разработки</h3>
+            <ul class="skill-list">
+              <li data-en="OOP">ООП</li>
+              <li>Git</li>
+              <li>MCP</li>
+              <li>Agile</li>
+              <li>Scrum</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 data-en="Hardware interfaces">Аппаратные интерфейсы</h3>
+            <ul class="skill-list">
+              <li>UART</li>
+              <li>I²C</li>
+              <li>I²S</li>
+              <li>SPI</li>
+              <li>RS-232</li>
+              <li>RS-485</li>
+              <li>1-Wire</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2 data-en="Projects">Проекты</h2>
+        <article>
+          <h3 data-en="Tender scraper">Скрапер торгов</h3>
+          <p data-en="What it does">Что делает</p>
+          <h3 data-en="Telegram bot">Телеграм бот</h3>
+          <p data-en="What it does">Что делает</p>
+        </article>
+      </section>
+
+      <section id="education">
+        <h2 data-en="Education">Образование</h2>
+        <div class="education-groups">
+          <div class="education-group">
+            <h3>
+              <img src="assets/images/education/mpei.svg" alt="" width="64" height="64" />
+              <span data-en="National Research University “Moscow Power Engineering Institute”, Moscow">
+                Национальный исследовательский университет «МЭИ», Москва
+              </span>
+            </h3>
+            <p data-en="Electronics and microprocessor technology">Электроника и микропроцессорная техника</p>
+            <p data-en="Industrial electronics and microprocessor technology">
+              Промышленная электроника и микропроцессорная техника
+            </p>
+            <p data-en="Master’s degree, 2026">Магистр, 2026</p>
+          </div>
+          <div class="education-group">
+            <h3>
+              <img src="assets/images/education/mpei.svg" alt="" width="64" height="64" />
+              <span data-en="National Research University “Moscow Power Engineering Institute”, Moscow">
+                Национальный исследовательский университет «МЭИ», Москва
+              </span>
+            </h3>
+            <p data-en="Digitalization and information systems development">
+              Цифровизация и разработка информационных систем
+            </p>
+            <p data-en="Information systems specialist (professional retraining), 2024">
+              Специалист по информационным системам (профпереподготовка), 2024
+            </p>
+          </div>
+          <div class="education-group">
+            <h3>
+              <img src="assets/images/education/mpei.svg" alt="" width="64" height="64" />
+              <span data-en="National Research University “Moscow Power Engineering Institute”, Moscow">
+                Национальный исследовательский университет «МЭИ», Москва
+              </span>
+            </h3>
+            <p data-en="Electronics and microprocessor technology">Электроника и микропроцессорная техника</p>
+            <p data-en="Industrial electronics">Промышленная электроника</p>
+            <p data-en="Bachelor’s degree, 2024">Бакалавр, 2024</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacts">
+        <h2 data-en="Contacts">Контакты</h2>
+        <div class="contacts-groups">
+          <div class="contact">
+            <img src="assets/images/contacts/telegram.svg" alt="" width="32" height="32" />
+            <a href="https://t.me/KyokoWork">
+              <h3>Telegram</h3>
+            </a>
+            <p>@KyokoWork</p>
+          </div>
+          <div class="contact">
+            <img src="assets/images/contacts/linkedin.svg" alt="" width="32" height="32" />
+            <a href="https://www.linkedin.com/in/максим-юденич-59468137b">
+              <h3>LinkedIn</h3>
+            </a>
+            <p data-en="Maksim Yudenich">Максим Юденич</p>
+          </div>
+          <div class="contact">
+            <img src="assets/images/contacts/email.svg" alt="" width="32" height="32" />
+            <a href="mailto:yudenich.work@gmail.com">
+              <h3 data-en="Email">Электронная почта</h3>
+            </a>
+            <p>yudenich.work@gmail.com</p>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <footer>
-      <p>&copy; <span id="year"></span> Максим Юденич · Москва, Россия</p>
+      <p>
+        &copy; <span id="year"></span>
+        <span data-en="Maksim Yudenich · Moscow, Russia">Максим Юденич · Москва, Россия</span>
+      </p>
+      <div class="christmas-tree" aria-hidden="true">
+        <div class="tree-tier"></div>
+        <div class="tree-tier"></div>
+        <div class="tree-tier"></div>
+      </div>
     </footer>
 
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
+    <div class="snow" aria-hidden="true"></div>
   </body>
 </html>
