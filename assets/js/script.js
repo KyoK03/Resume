@@ -30,7 +30,11 @@ if (video) {
     }
   }
 
-  video.addEventListener("click", togglePlayback);
+  video.addEventListener("click", () => {
+    if (video.paused) {
+      togglePlayback();
+    }
+  });
   video.addEventListener("keydown", (event) => {
     if (event.key === " " || event.key === "Enter") {
       event.preventDefault();
