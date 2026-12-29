@@ -32,10 +32,29 @@ footer {
 
 .header-content {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 0.75rem 1.5rem;
   padding-block: 0.75rem;
+}
+
+.brand {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--chip);
+  color: var(--accent);
+  font: bold 1.125rem/1 Georgia, serif;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+}
+
+.brand:hover {
+  border-color: var(--accent);
+  text-decoration: none;
 }
 
 nav {
@@ -122,10 +141,19 @@ nav {
 
 @media (max-width: 53.99rem) {
   .header-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
+  }
+
+  .brand {
+    justify-self: start;
+  }
+
+  .header-content nav {
+    grid-column: 1 / -1;
   }
 
   .page-controls {
+    grid-column: 2;
     grid-row: 1;
     justify-self: end;
   }
@@ -146,6 +174,7 @@ a:hover {
   text-decoration: underline;
 }
 
+.brand:focus-visible,
 nav a:focus-visible,
 .contact a:focus-visible::after,
 .switch input:focus-visible + .switch-track {

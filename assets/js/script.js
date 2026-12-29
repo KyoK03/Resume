@@ -4,6 +4,8 @@ const themeToggle = document.getElementById("theme-toggle");
 const languageToggle = document.getElementById("language-toggle");
 const navigation = document.querySelector("nav");
 const nameHeading = document.querySelector("h1");
+const brand = document.querySelector(".brand");
+const favicon = document.querySelector('link[rel="icon"]');
 const profile = document.querySelector(".profile");
 const photo = new Image();
 photo.alt = nameHeading.textContent;
@@ -38,10 +40,28 @@ function savePreference(key, value) {
 themeToggle.checked = readPreference("theme") === "dark";
 languageToggle.checked = readPreference("language") === "en";
 
+function updateFavicon() {
+  const style = getComputedStyle(brand);
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 128;
+  const context = canvas.getContext("2d");
+  const radius = parseFloat(style.borderTopLeftRadius) / parseFloat(style.width) * canvas.width;
+  context.fillStyle = style.backgroundColor;
+  context.roundRect(0, 0, canvas.width, canvas.height, radius);
+  context.fill();
+  context.fillStyle = style.color;
+  context.font = `bold 64px ${style.fontFamily}`;
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.fillText(brand.textContent, 64, 68);
+  favicon.href = canvas.toDataURL("image/png");
+}
+
 function updateTheme() {
   const dark = themeToggle.checked;
   lightTheme.media = dark ? "not all" : "all";
   darkTheme.media = dark ? "all" : "not all";
+  updateFavicon();
 }
 
 function updateLanguage() {
@@ -56,6 +76,9 @@ function updateLanguage() {
   themeToggle.setAttribute("aria-label", language === "en" ? "Dark theme" : "Тёмная тема");
   languageToggle.setAttribute("aria-label", language === "en" ? "English language" : "Английский язык");
 }
+
+lightTheme.addEventListener("load", updateFavicon);
+darkTheme.addEventListener("load", updateFavicon);
 
 themeToggle.addEventListener("change", () => {
   updateTheme();
