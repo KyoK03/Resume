@@ -16,7 +16,27 @@ if (video) {
   if (video.error) {
     video.remove();
   }
+  video.muted = true;
   video.autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!video.autoplay) {
+    video.pause();
+  }
+
+  function togglePlayback() {
+    if (video.paused) {
+      video.play().catch(() => video.pause());
+    } else {
+      video.pause();
+    }
+  }
+
+  video.addEventListener("click", togglePlayback);
+  video.addEventListener("keydown", (event) => {
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      togglePlayback();
+    }
+  });
 } else if (photo) {
   portrait.addEventListener("load", () => profile.prepend(portrait), { once: true });
   portrait.src = photo;

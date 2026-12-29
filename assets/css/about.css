@@ -34,7 +34,9 @@
 
 .profile {
   flex: 1 1 16rem;
+  min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -45,6 +47,17 @@
   max-height: 20rem;
   object-fit: contain;
   border-radius: var(--radius);
+}
+
+.profile video {
+  width: min(100%, 10rem);
+  justify-self: center;
+  cursor: pointer;
+}
+
+.profile video:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .personal-details {
