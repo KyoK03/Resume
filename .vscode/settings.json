@@ -1,0 +1,7 @@
+{
+  "[html]": {
+    "prettier.printWidth": 120
+  },
+  "html.format.wrapAttributes": "auto",
+  "html.format.wrapLineLength": 120
+}
