@@ -9,7 +9,7 @@
     <link id="dark-theme" rel="stylesheet" href="assets/css/themes/nord.css" media="not all" />
     <link rel="stylesheet" href="assets/css/about.css?v=4" />
     <link rel="stylesheet" href="assets/css/new-year.css" />
-    <script src="assets/js/script.js?v=5" defer></script>
+    <script src="assets/js/script.js?v=6" defer></script>
   </head>
 
   <body id="top">
@@ -20,7 +20,7 @@
         <nav aria-label="Навигация">
           <a href="#about_me" data-en="About me">Обо мне</a>
           <a href="#skills" data-en="Skills">Навыки</a>
-          <a href="#projects" data-en="Projects">Проекты</a>
+          <a href="#experience" data-en="Experience">Опыт работы</a>
           <a href="#education" data-en="Education">Образование</a>
           <a href="#contacts" data-en="Contacts">Контакты</a>
         </nav>
@@ -80,7 +80,7 @@
             Буду рад обсудить предложения.
           </p>
         </article>
-        <aside class="profile" aria-labelledby="personal-details-title" data-photo="">
+        <aside class="profile" aria-labelledby="personal-details-title" data-photo="assets/images/photo.jpg">
           <div class="personal-details">
             <h3 id="personal-details-title" data-en="Personal details">Личные данные</h3>
             <dl>
@@ -121,7 +121,7 @@
       </section>
 
       <section id="skills">
-        <h2 data-en="Key skills">Ключевые навыки</h2>
+        <h2 data-en="Skills">Навыки</h2>
         <div class="skill-groups">
           <div class="skill-group">
             <h3 data-en="Languages, libraries and frameworks">Языки, библиотеки и фреймворки</h3>
@@ -217,14 +217,190 @@
         </div>
       </section>
 
-      <section id="projects">
-        <h2 data-en="Projects">Проекты</h2>
-        <article>
-          <h3 data-en="Tender scraper">Скрапер торгов</h3>
-          <p data-en="What it does">Что делает</p>
-          <h3 data-en="Telegram bot">Телеграм бот</h3>
-          <p data-en="What it does">Что делает</p>
-        </article>
+      <section id="experience">
+        <h2 data-en="Experience">Опыт работы</h2>
+        <div class="job-groups">
+          <article class="job-group">
+            <h3 data-en="Project work">Проектная работа</h3>
+            <p class="job-info">
+              <span data-en="Python Developer">Python-разработчик</span>
+              <span data-en="July 2022 – November 2026">Июль 2026 — Ноябрь 2026</span>
+            </p>
+            <p
+              data-en="Developed and deployed two applications for a printing company to automate procurement and production workflows."
+            >
+              Разработал и внедрил в типографии два приложения для автоматизации закупок и производственных процессов.
+            </p>
+            <p
+              data-en="Designed the architecture of both applications, separating business logic, the user interface and data access. Built the interfaces with PySide6, implemented data validation, exception handling and logging, and set up CI/CD with GitHub Actions."
+            >
+              Спроектировал архитектуру приложений, разделив бизнес-логику, графический интерфейс и слой доступа к
+              данным. Разработал интерфейсы на PySide6, реализовал валидацию данных, обработку исключений и
+              журналирование. Настроил CI/CD на базе GitHub Actions.
+            </p>
+
+            <h4 data-en="Procurement automation (RPA)">Автоматизация закупок (RPA)</h4>
+            <p
+              data-en="The application searches e-procurement platforms by keyword, checks the relevance of tenders, downloads and organises documents, and generates reports."
+            >
+              Приложение ищет закупки на электронных торговых площадках по ключевым словам, проверяет их релевантность,
+              скачивает и систематизирует документацию, формирует отчёты.
+            </p>
+            <p
+              class="job-result"
+              data-en="Reduced processing time by 70–80% compared with manual processing of a similar volume of data."
+            >
+              Время обработки сократилось на 70–80 % по сравнению с ручной обработкой сопоставимого объёма данных.
+            </p>
+            <ul>
+              <li data-en="Used Selenium to collect data from dynamic web pages and pymorphy3 to analyse Russian text.">
+                Реализовал сбор данных с динамических веб-страниц с помощью Selenium и морфологический анализ
+                русскоязычных текстов с помощью pymorphy3.
+              </li>
+              <li
+                data-en="Used QThread to process sources in parallel, report progress to the interface and safely stop background tasks."
+              >
+                Организовал параллельную обработку источников с помощью QThread, передачу сведений о ходе работы в
+                графический интерфейс и безопасную остановку фоновых задач.
+              </li>
+              <li data-en="Implemented retries and recovery from processing errors.">
+                Реализовал повторные попытки при сбоях и восстановление после ошибок обработки.
+              </li>
+            </ul>
+
+            <h4 data-en="Inventory management system">Система складского учёта</h4>
+            <p
+              data-en="The local application tracks material movements and stock levels, creates production orders and records incoming deliveries."
+            >
+              Локальное приложение отслеживает движение и остатки материалов, формирует производственные заказы и
+              регистрирует поступления.
+            </p>
+            <ul>
+              <li
+                data-en="Designed a relational database, implemented the data access layer with SQLAlchemy and managed migrations with Alembic."
+              >
+                Спроектировал реляционную базу данных, реализовал слой доступа к данным на SQLAlchemy и управление
+                миграциями с помощью Alembic.
+              </li>
+              <li
+                data-en="Used transactions to maintain data integrity and prevent duplicate posting of inventory documents."
+              >
+                Реализовал транзакционную обработку складских операций для обеспечения целостности данных и защиты от
+                повторного проведения документов.
+              </li>
+              <li
+                data-en="Implemented order lifecycle management and automatic unit conversion. Automated material reservations, write-offs and returns."
+              >
+                Разработал механизм управления жизненным циклом заказов и автоматического пересчёта единиц измерения.
+                Автоматизировал резервирование, списание и возврат материалов.
+              </li>
+              <li
+                data-en="Added minimum stock checks, shortage alerts, an inventory transaction log and document change history."
+              >
+                Настроил контроль минимальных складских остатков и уведомления о дефиците материалов. Реализовал журнал
+                складских операций и историю изменений документов.
+              </li>
+              <li data-en="Automated data import from Excel, export to Excel and database backups.">
+                Автоматизировал импорт данных из Excel, экспорт в Excel и резервное копирование базы данных.
+              </li>
+              <li
+                data-en="Covered key business workflows with unit, integration and GUI tests and automated the application build."
+              >
+                Покрыл ключевые бизнес-сценарии модульными, интеграционными и GUI-тестами. Автоматизировал сборку
+                приложения.
+              </li>
+            </ul>
+          </article>
+          <article class="job-group">
+            <h3 data-en="NPO Rubicon-Innovation LLC">ООО НПО «Рубикон-Инновация»</h3>
+            <p class="job-info">
+              <span data-en="Python/C++ Developer">Разработчик на Python и C++</span>
+              <span data-en="July 2022 – July 2026">Июль 2022 — Июль 2026</span>
+            </p>
+            <p
+              data-en="Developed multithreaded C++/Qt applications for device testing, log analysis and workflow automation. Reviewed Python/Qt prototypes with the team lead to agree on workflows and interfaces, then implemented the applications in C++ within the constraints of the target workstations."
+            >
+              Разрабатывал многопоточные приложения на C++/Qt для испытаний устройств, анализа журналов и автоматизации
+              работы сотрудников. Согласовывал сценарии и интерфейсы с тимлидом на прототипах Python/Qt, затем
+              реализовывал приложения на C++ с учётом ограничений целевых компьютеров.
+            </p>
+
+            <h4 data-en="Device testing and log analysis in C++/Qt">Испытания устройств и анализ журналов на C++/Qt</h4>
+            <ul>
+              <li
+                data-en="Built a log analysis application that filters and cleans test data, identifies errors and reports defect frequency by device and test mode."
+              >
+                Разработал приложение для анализа журналов испытаний. Оно фильтрует и очищает данные, выделяет ошибки и
+                формирует отчёты о частоте дефектов по устройствам и режимам тестирования.
+              </li>
+              <li
+                data-en="Developed applications for starting tests on connected devices and monitoring their progress visually."
+              >
+                Разрабатывал приложения для запуска испытаний подключённых устройств и визуального контроля их
+                выполнения.
+              </li>
+              <li
+                data-en="Used QThread and QThreadPool for background processing and Qt signals and slots to communicate with the interface. Implemented input buffering, communication state handling and timeouts."
+              >
+                Организовывал фоновую обработку с помощью QThread и QThreadPool, взаимодействие с интерфейсом через
+                сигналы и слоты. Реализовывал буферизацию входящих данных, обработку состояний обмена и таймаутов.
+              </li>
+              <li
+                data-en="Used STL containers and algorithms for data processing, RAII and smart pointers for resource and object lifetime management, and move semantics to reduce copying."
+              >
+                Использовал контейнеры и алгоритмы STL для обработки данных, RAII и умные указатели для управления
+                ресурсами и временем жизни объектов. Применял семантику перемещения, чтобы сократить копирование данных.
+              </li>
+              <li data-en="Diagnosed and fixed memory leaks with heob.">
+                Диагностировал и устранял утечки памяти с помощью heob.
+              </li>
+              <li
+                data-en="Updated applications for new device versions and ported selected components from Qt 5 to Qt 4 for compatibility with older workstations."
+              >
+                Адаптировал приложения к новым версиям устройств. Переносил отдельные компоненты с Qt 5 на Qt 4 для
+                совместимости с устаревшими рабочими станциями.
+              </li>
+            </ul>
+
+            <h4 data-en="Client–server application in Python">Клиент-серверная система на Python</h4>
+            <p
+              data-en="From 2022, maintained and extended a system for recording customer complaints and manufacturing nonconformities. It included a PySide6 desktop client, a FastAPI backend and a PostgreSQL database."
+            >
+              С 2022 года поддерживал и развивал систему регистрации рекламаций и производственных несоответствий. В неё
+              входили настольный клиент на PySide6, серверная часть на FastAPI и база данных PostgreSQL.
+            </p>
+            <ul>
+              <li data-en="Improved user workflows, fixed bugs and supported application updates.">
+                Дорабатывал пользовательские сценарии, исправлял ошибки и сопровождал обновления приложения.
+              </li>
+              <li
+                data-en="Extended the backend logic for investigations, access checks, change history and links between defects, products and test results. Maintained data integrity checks and conflict handling for concurrent edits."
+              >
+                Дорабатывал серверную логику расследований, проверку прав доступа, историю изменений и привязку дефектов
+                к изделиям и результатам испытаний. Поддерживал механизмы обеспечения целостности данных и разрешения
+                конфликтов при одновременном редактировании.
+              </li>
+              <li data-en="Used asyncio for asynchronous I/O on the server.">
+                Применял asyncio для асинхронного ввода-вывода на сервере.
+              </li>
+              <li
+                data-en="Extended the SQLAlchemy data access layer and managed database schema changes with Alembic migrations."
+              >
+                Дорабатывал слой доступа к данным на SQLAlchemy и сопровождал изменения схемы базы данных с помощью
+                миграций Alembic.
+              </li>
+              <li
+                data-en="Improved reporting on causes of defects and repeat complaints. Tested business rules and the API with pytest."
+              >
+                Дорабатывал отчёты по причинам брака и повторным обращениям. Покрывал бизнес-правила и API тестами на
+                pytest.
+              </li>
+            </ul>
+            <p data-en="Created a knowledge base, reviewed code and helped onboard and train colleagues.">
+              Подготовил базу знаний, участвовал в ревью кода, адаптации и обучении коллег.
+            </p>
+          </article>
+        </div>
       </section>
 
       <section id="education">
@@ -283,7 +459,7 @@
           </div>
           <div class="contact">
             <img src="assets/images/contacts/linkedin.svg" alt="" width="32" height="32" />
-            <a href="https://www.linkedin.com/in/максим-юденич-59468137b">
+            <a href="https://www.linkedin.com/in/максим-юденич-59468137b" data-en-href="">
               <h3>LinkedIn</h3>
             </a>
             <p data-en="Maksim Yudenich">Максим Юденич</p>

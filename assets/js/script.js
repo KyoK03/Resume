@@ -53,6 +53,11 @@ const translations = Array.from(document.querySelectorAll("[data-en]"), (element
   en: element.dataset.en,
 }));
 
+const localizedLinks = Array.from(document.querySelectorAll("a[data-en-href]"), (link) => {
+  const ru = link.getAttribute("href");
+  return { link, ru, en: link.dataset.enHref.trim() || ru };
+});
+
 function readPreference(key) {
   try {
     return localStorage.getItem(key);
@@ -101,6 +106,9 @@ function updateLanguage() {
   document.documentElement.lang = language;
   for (const translation of translations) {
     translation.element.textContent = translation[language];
+  }
+  for (const entry of localizedLinks) {
+    entry.link.setAttribute("href", entry[language]);
   }
   document.title = `${nameHeading.textContent} | Backend Developer`;
   if (!video) {

@@ -241,6 +241,7 @@ section > h2 {
 }
 
 .skill-groups,
+.job-groups,
 .education-groups,
 .contacts-groups {
   display: grid;
@@ -250,9 +251,9 @@ section > h2 {
 }
 
 .skill-group,
+.job-group,
 .education-group,
-.contact,
-#projects article {
+.contact {
   padding: clamp(1rem, 3vw, 1.5rem);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -363,7 +364,7 @@ h3 {
 }
 
 .education-group p,
-#projects p {
+.job-info {
   margin-top: 0.5rem;
   color: var(--secondary);
 }
@@ -379,10 +380,58 @@ h3 {
   font-weight: 600;
 }
 
-#projects p + h3 {
+.job-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.job-info span:first-child {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.job-group h4,
+.job-group .job-info + p {
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
+}
+
+.job-group h4 {
+  margin-bottom: 0;
+  color: var(--heading);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.job-group p + p,
+.job-group h4 + p,
+.job-group ul {
+  margin-top: 0.625rem;
+}
+
+.job-group ul {
+  margin-bottom: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.job-group li + li {
+  margin-top: 0.5rem;
+}
+
+.job-group li::marker {
+  color: var(--accent);
+}
+
+.job-group .job-result {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.job-group ul + p {
+  margin-top: 1rem;
 }
 
 footer {
@@ -428,7 +477,14 @@ footer {
   .skill-group,
   .education-group,
   .contact,
-  article {
+  #about_me article,
+  .job-group li {
     break-inside: avoid;
+  }
+
+  .job-group h3,
+  .job-group h4,
+  .job-info {
+    break-after: avoid;
   }
 }

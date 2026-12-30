@@ -43,7 +43,7 @@
 .profile img,
 .profile video {
   display: block;
-  width: min(100%, 3.5cm);
+  width: min(100%, 10cm);
   aspect-ratio: 7 / 9;
   object-fit: cover;
   justify-self: center;
