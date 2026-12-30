@@ -137,6 +137,10 @@ nav {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   .switch-track::before {
     transition: transform 160ms ease;
   }
