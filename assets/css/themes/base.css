@@ -222,11 +222,6 @@ main > .role {
   font-weight: 600;
 }
 
-/* В текущей разметке должность продублирована сразу после .role. */
-.role + h2 {
-  display: none;
-}
-
 section > h2 {
   margin-bottom: 1rem;
   font-size: 1.35rem;
